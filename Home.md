@@ -1,3 +1,5 @@
+
+![file_000000009944620ab70073ddf99062ba](https://github.com/user-attachments/assets/2b0826c3-36a4-4092-8e87-0a01ebe7a2e3)
 # 🎨 Полная Дизайн-Система: SCSS & CSS-переменные
 
 ---
