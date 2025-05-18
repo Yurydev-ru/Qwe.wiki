@@ -1,10 +1,16 @@
+
+# SCSS Темизация через CSS-переменные
+
 ![file_000000005414620a8257717c214d3390](https://github.com/user-attachments/assets/b3b4aecd-dc0e-4b17-87c7-6240d170b2d4)
 
 ---
 
-## :root — Светлая тема
+## 🎨 Цветовые темы
 
-> :root {
+### :root — Светлая тема
+
+```css
+:root {
   /* Цвета */
   --color-background: #ffffff;
   --color-surface: #f5f5f5;
@@ -33,12 +39,13 @@
   --shadow-base: 0 4px 12px rgba(0, 0, 0, 0.05);
   --transition-base: 0.2s ease-in-out;
 }
-
+```
 
 ---
 
-[data-theme="dark"] — Тёмная тема
+### [data-theme="dark"] — Тёмная тема
 
+```css
 [data-theme="dark"] {
   --color-background: #0f0f0f;
   --color-surface: #1c1c1c;
@@ -50,14 +57,14 @@
 
   --shadow-base: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
-
+```
 
 ---
 
-Использование в компонентах
+## 🧩 Использование CSS-переменных в компонентах
 
-Кнопка:
-
+#### Кнопка
+```css
 .button {
   background-color: var(--color-primary);
   color: var(--color-background);
@@ -67,9 +74,10 @@
   font-size: var(--font-size-base);
   transition: background-color var(--transition-base);
 }
+```
 
-Карточка:
-
+#### Карточка
+```css
 .card {
   background-color: var(--color-surface);
   box-shadow: var(--shadow-base);
@@ -78,23 +86,22 @@
   border: 1px solid var(--color-border);
   color: var(--color-text);
 }
+```
 
-Заголовок:
-
+#### Заголовок
+```css
 .hero h1 {
   font-size: var(--font-size-h1);
   font-family: var(--font-family-base);
   color: var(--color-text);
 }
-
-
----
-
+```
 
 ---
 
-1. Структура файлов SCSS
+## 📁 Структура файлов SCSS
 
+```
 assets/styles/
 │
 ├── abstracts/
@@ -111,12 +118,13 @@ assets/styles/
 │   ├── _card.scss
 │
 ├── main.scss                 // Главный SCSS-файл
-
+```
 
 ---
 
-2. CSS-переменные в SCSS (abstracts/_variables.scss)
+## 1. abstracts/_variables.scss
 
+```scss
 :root {
   --color-background: #ffffff;
   --color-surface: #f5f5f5;
@@ -145,21 +153,23 @@ assets/styles/
 
   --shadow-base: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
-
+```
 
 ---
 
-3. Миксины для использования переменных (abstracts/_mixins.scss)
+## 2. abstracts/_mixins.scss
 
+```scss
 @mixin themed($property, $var-name) {
   #{$property}: var(--#{$var-name});
 }
-
+```
 
 ---
 
-4. Импорт и подключение тем (base/_theme.scss)
+## 3. base/_theme.scss
 
+```scss
 @import "../abstracts/variables";
 @import "../abstracts/mixins";
 
@@ -169,12 +179,13 @@ body {
   @include themed(color, color-text);
   font-family: var(--font-family-base);
 }
-
+```
 
 ---
 
-5. Пример компонента (components/_button.scss)
+## 4. components/_button.scss
 
+```scss
 .button {
   @include themed(background-color, color-primary);
   @include themed(color, color-background);
@@ -183,33 +194,32 @@ body {
   font-family: var(--font-family-base);
   transition: background-color 0.2s ease-in-out;
 }
-
+```
 
 ---
 
-6. main.scss
+## 5. main.scss
 
+```scss
 @import "base/reset";
 @import "base/typography";
 @import "base/theme";
 @import "components/button";
 @import "components/card";
-
+```
 
 ---
 
-7. Переключение темы через JS (например, Nuxt 3)
+## 6. Переключение темы через JS (например, Nuxt 3)
 
+```js
 const toggleTheme = () => {
   const current = document.documentElement.getAttribute('data-theme');
   const next = current === 'dark' ? 'light' : 'dark';
   document.documentElement.setAttribute('data-theme', next);
 };
-
+```
 
 ---
 
-
-
-
-
+> Используйте эту структуру для удобной и расширяемой поддержки тем с помощью CSS-переменных и SCSS в ваших проектах.
